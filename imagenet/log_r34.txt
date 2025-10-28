@@ -1,0 +1,1203 @@
+RANK and WORLD_SIZE in environ: 5/8
+RANK and WORLD_SIZE in environ: 6/8
+RANK and WORLD_SIZE in environ: 7/8
+RANK and WORLD_SIZE in environ: 4/8
+RANK and WORLD_SIZE in environ: 2/8
+RANK and WORLD_SIZE in environ: 3/8
+RANK and WORLD_SIZE in environ: 0/8
+RANK and WORLD_SIZE in environ: 1/8
+Namespace(bf16=True, batch_size=128, epochs=300, warm_epochs=5, learning_rate=0.01, alpha1=0.0, alpha2=1.0, beta1=1.0, beta2=1.0, weight_decay=4e-05, save='./params_birealnet34_bin_weight_bin_act', data_path='/dev/shm/imagenet', label_smooth=0.1, teacher='resnet50', num_workers=4, seed=637, model='birealnet34', bin_weight=True, bin_act=True, local_rank=0, world_size=8)
+DistributedDataParallel(
+  (module): BiRealNet(
+    (stem): Sequential(
+      (0): Conv2d(3, 16, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (1): BatchNorm2d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): PReLU(num_parameters=16)
+      (3): Conv2d(16, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (4): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (5): PReLU(num_parameters=32)
+      (6): Conv2d(32, 64, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (7): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (8): PReLU(num_parameters=64)
+    )
+    (layer1): Sequential(
+      (0): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=64)
+        (move2): LearnableBias()
+      )
+      (1): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=64)
+        (move2): LearnableBias()
+      )
+      (2): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=64)
+        (move2): LearnableBias()
+      )
+      (3): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=64)
+        (move2): LearnableBias()
+      )
+      (4): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=64)
+        (move2): LearnableBias()
+      )
+      (5): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=64)
+        (move2): LearnableBias()
+      )
+    )
+    (layer2): Sequential(
+      (0): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=128)
+        (move2): LearnableBias()
+        (downsample): Sequential(
+          (0): AvgPool2d(kernel_size=3, stride=2, padding=1)
+          (1): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (1): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=128)
+        (move2): LearnableBias()
+      )
+      (2): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=128)
+        (move2): LearnableBias()
+      )
+      (3): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=128)
+        (move2): LearnableBias()
+      )
+      (4): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=128)
+        (move2): LearnableBias()
+      )
+      (5): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=128)
+        (move2): LearnableBias()
+      )
+      (6): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=128)
+        (move2): LearnableBias()
+      )
+      (7): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=128)
+        (move2): LearnableBias()
+      )
+    )
+    (layer3): Sequential(
+      (0): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=256)
+        (move2): LearnableBias()
+        (downsample): Sequential(
+          (0): AvgPool2d(kernel_size=3, stride=2, padding=1)
+          (1): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (1): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=256)
+        (move2): LearnableBias()
+      )
+      (2): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=256)
+        (move2): LearnableBias()
+      )
+      (3): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=256)
+        (move2): LearnableBias()
+      )
+      (4): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=256)
+        (move2): LearnableBias()
+      )
+      (5): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=256)
+        (move2): LearnableBias()
+      )
+      (6): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=256)
+        (move2): LearnableBias()
+      )
+      (7): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=256)
+        (move2): LearnableBias()
+      )
+      (8): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=256)
+        (move2): LearnableBias()
+      )
+      (9): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=256)
+        (move2): LearnableBias()
+      )
+      (10): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=256)
+        (move2): LearnableBias()
+      )
+      (11): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=256)
+        (move2): LearnableBias()
+      )
+    )
+    (layer4): Sequential(
+      (0): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=512)
+        (move2): LearnableBias()
+        (downsample): Sequential(
+          (0): AvgPool2d(kernel_size=3, stride=2, padding=1)
+          (1): Conv2d(256, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (1): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=512)
+        (move2): LearnableBias()
+      )
+      (2): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=512)
+        (move2): LearnableBias()
+      )
+      (3): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=512)
+        (move2): LearnableBias()
+      )
+      (4): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=512)
+        (move2): LearnableBias()
+      )
+      (5): BasicBlock(
+        (move0): LearnableBias()
+        (binary_conv): HardBinaryConv()
+        (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (move1): LearnableBias()
+        (prelu): PReLU(num_parameters=512)
+        (move2): LearnableBias()
+      )
+    )
+    (avgpool): AdaptiveAvgPool2d(output_size=(1, 1))
+    (fc): Linear(in_features=512, out_features=1000, bias=True)
+  )
+)
+epoch: 1, learning_rate: 2.000000e-03, weight_decay: 8.000000e-06, alpha1: 0.000000e+00, alpha2: 9.966667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:20, loss 4.486588
+time: Time 00:00:09, acc@1 19.948 acc@5 41.400
+epoch: 2, learning_rate: 4.000000e-03, weight_decay: 1.600000e-05, alpha1: 0.000000e+00, alpha2: 9.933333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:19, loss 2.787315
+time: Time 00:00:08, acc@1 34.264 acc@5 58.984
+epoch: 3, learning_rate: 6.000000e-03, weight_decay: 2.400000e-05, alpha1: 0.000000e+00, alpha2: 9.900000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:20, loss 2.172443
+time: Time 00:00:09, acc@1 40.628 acc@5 65.884
+epoch: 4, learning_rate: 8.000000e-03, weight_decay: 3.200000e-05, alpha1: 0.000000e+00, alpha2: 9.866667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:19, loss 1.883104
+time: Time 00:00:09, acc@1 44.136 acc@5 69.016
+epoch: 5, learning_rate: 1.000000e-02, weight_decay: 4.000000e-05, alpha1: 0.000000e+00, alpha2: 9.833333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:19, loss 1.723541
+time: Time 00:00:09, acc@1 46.090 acc@5 71.168
+epoch: 6, learning_rate: 9.999716e-03, weight_decay: 3.999887e-05, alpha1: 0.000000e+00, alpha2: 9.800000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:20, loss 1.574623
+time: Time 00:00:09, acc@1 46.722 acc@5 71.424
+epoch: 7, learning_rate: 9.998866e-03, weight_decay: 3.999546e-05, alpha1: 0.000000e+00, alpha2: 9.766667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.476494
+time: Time 00:00:09, acc@1 48.136 acc@5 72.662
+epoch: 8, learning_rate: 9.997448e-03, weight_decay: 3.998979e-05, alpha1: 0.000000e+00, alpha2: 9.733333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:19, loss 1.410885
+time: Time 00:00:09, acc@1 49.454 acc@5 74.216
+epoch: 9, learning_rate: 9.995464e-03, weight_decay: 3.998186e-05, alpha1: 0.000000e+00, alpha2: 9.700000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.355349
+time: Time 00:00:08, acc@1 51.886 acc@5 76.104
+epoch: 10, learning_rate: 9.992913e-03, weight_decay: 3.997165e-05, alpha1: 0.000000e+00, alpha2: 9.666667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.310133
+time: Time 00:00:08, acc@1 52.934 acc@5 76.928
+epoch: 11, learning_rate: 9.989796e-03, weight_decay: 3.995919e-05, alpha1: 0.000000e+00, alpha2: 9.633333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 1.275544
+time: Time 00:00:08, acc@1 53.070 acc@5 77.156
+epoch: 12, learning_rate: 9.986114e-03, weight_decay: 3.994445e-05, alpha1: 0.000000e+00, alpha2: 9.600000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.245076
+time: Time 00:00:08, acc@1 52.950 acc@5 76.902
+epoch: 13, learning_rate: 9.981865e-03, weight_decay: 3.992746e-05, alpha1: 0.000000e+00, alpha2: 9.566667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.220276
+time: Time 00:00:09, acc@1 54.132 acc@5 78.260
+epoch: 14, learning_rate: 9.977052e-03, weight_decay: 3.990821e-05, alpha1: 0.000000e+00, alpha2: 9.533333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.190132
+time: Time 00:00:09, acc@1 55.138 acc@5 79.010
+epoch: 15, learning_rate: 9.971674e-03, weight_decay: 3.988670e-05, alpha1: 0.000000e+00, alpha2: 9.500000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.171517
+time: Time 00:00:08, acc@1 55.550 acc@5 78.940
+epoch: 16, learning_rate: 9.965732e-03, weight_decay: 3.986293e-05, alpha1: 0.000000e+00, alpha2: 9.466667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:19, loss 1.152220
+time: Time 00:00:08, acc@1 55.246 acc@5 79.086
+epoch: 17, learning_rate: 9.959228e-03, weight_decay: 3.983691e-05, alpha1: 0.000000e+00, alpha2: 9.433333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 1.137172
+time: Time 00:00:09, acc@1 56.404 acc@5 79.848
+epoch: 18, learning_rate: 9.952160e-03, weight_decay: 3.980864e-05, alpha1: 0.000000e+00, alpha2: 9.400000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.121196
+time: Time 00:00:09, acc@1 56.222 acc@5 79.910
+epoch: 19, learning_rate: 9.944531e-03, weight_decay: 3.977813e-05, alpha1: 0.000000e+00, alpha2: 9.366667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.111855
+time: Time 00:00:09, acc@1 57.270 acc@5 80.618
+epoch: 20, learning_rate: 9.936342e-03, weight_decay: 3.974537e-05, alpha1: 0.000000e+00, alpha2: 9.333333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 1.096317
+time: Time 00:00:09, acc@1 56.800 acc@5 80.008
+epoch: 21, learning_rate: 9.927592e-03, weight_decay: 3.971037e-05, alpha1: 0.000000e+00, alpha2: 9.300000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.083920
+time: Time 00:00:09, acc@1 57.476 acc@5 80.470
+epoch: 22, learning_rate: 9.918284e-03, weight_decay: 3.967314e-05, alpha1: 0.000000e+00, alpha2: 9.266667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.071427
+time: Time 00:00:09, acc@1 57.052 acc@5 80.278
+epoch: 23, learning_rate: 9.908418e-03, weight_decay: 3.963367e-05, alpha1: 0.000000e+00, alpha2: 9.233333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.062593
+time: Time 00:00:09, acc@1 57.114 acc@5 80.392
+epoch: 24, learning_rate: 9.897995e-03, weight_decay: 3.959198e-05, alpha1: 0.000000e+00, alpha2: 9.200000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.052615
+time: Time 00:00:08, acc@1 57.036 acc@5 80.106
+epoch: 25, learning_rate: 9.887017e-03, weight_decay: 3.954807e-05, alpha1: 0.000000e+00, alpha2: 9.166667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 1.040954
+time: Time 00:00:08, acc@1 58.438 acc@5 81.124
+epoch: 26, learning_rate: 9.875484e-03, weight_decay: 3.950194e-05, alpha1: 0.000000e+00, alpha2: 9.133333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.035010
+time: Time 00:00:08, acc@1 58.548 acc@5 81.210
+epoch: 27, learning_rate: 9.863399e-03, weight_decay: 3.945360e-05, alpha1: 0.000000e+00, alpha2: 9.100000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 1.032525
+time: Time 00:00:08, acc@1 58.430 acc@5 81.250
+epoch: 28, learning_rate: 9.850762e-03, weight_decay: 3.940305e-05, alpha1: 0.000000e+00, alpha2: 9.066667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.017152
+time: Time 00:00:08, acc@1 58.658 acc@5 81.336
+epoch: 29, learning_rate: 9.837575e-03, weight_decay: 3.935030e-05, alpha1: 0.000000e+00, alpha2: 9.033333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 1.014441
+time: Time 00:00:08, acc@1 58.844 acc@5 81.346
+epoch: 30, learning_rate: 9.823839e-03, weight_decay: 3.929536e-05, alpha1: 0.000000e+00, alpha2: 9.000000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 1.003997
+time: Time 00:00:09, acc@1 58.622 acc@5 81.578
+epoch: 31, learning_rate: 9.809557e-03, weight_decay: 3.923823e-05, alpha1: 0.000000e+00, alpha2: 8.966667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 1.002671
+time: Time 00:00:09, acc@1 58.552 acc@5 81.414
+epoch: 32, learning_rate: 9.794728e-03, weight_decay: 3.917891e-05, alpha1: 0.000000e+00, alpha2: 8.933333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.996197
+time: Time 00:00:09, acc@1 58.872 acc@5 81.646
+epoch: 33, learning_rate: 9.779356e-03, weight_decay: 3.911743e-05, alpha1: 0.000000e+00, alpha2: 8.900000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.988816
+time: Time 00:00:09, acc@1 59.620 acc@5 82.036
+epoch: 34, learning_rate: 9.763442e-03, weight_decay: 3.905377e-05, alpha1: 0.000000e+00, alpha2: 8.866667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.981872
+time: Time 00:00:09, acc@1 59.370 acc@5 81.848
+epoch: 35, learning_rate: 9.746988e-03, weight_decay: 3.898795e-05, alpha1: 0.000000e+00, alpha2: 8.833333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.980906
+time: Time 00:00:09, acc@1 59.418 acc@5 82.456
+epoch: 36, learning_rate: 9.729995e-03, weight_decay: 3.891998e-05, alpha1: 0.000000e+00, alpha2: 8.800000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.970403
+time: Time 00:00:09, acc@1 59.258 acc@5 81.828
+epoch: 37, learning_rate: 9.712466e-03, weight_decay: 3.884987e-05, alpha1: 0.000000e+00, alpha2: 8.766667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.963963
+time: Time 00:00:09, acc@1 59.860 acc@5 82.350
+epoch: 38, learning_rate: 9.694403e-03, weight_decay: 3.877761e-05, alpha1: 0.000000e+00, alpha2: 8.733333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.961034
+time: Time 00:00:09, acc@1 59.218 acc@5 82.012
+epoch: 39, learning_rate: 9.675807e-03, weight_decay: 3.870323e-05, alpha1: 0.000000e+00, alpha2: 8.700000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.960023
+time: Time 00:00:08, acc@1 58.734 acc@5 81.736
+epoch: 40, learning_rate: 9.656681e-03, weight_decay: 3.862672e-05, alpha1: 0.000000e+00, alpha2: 8.666667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.953597
+time: Time 00:00:08, acc@1 59.562 acc@5 82.128
+epoch: 41, learning_rate: 9.637027e-03, weight_decay: 3.854811e-05, alpha1: 0.000000e+00, alpha2: 8.633333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.947362
+time: Time 00:00:09, acc@1 60.124 acc@5 82.144
+epoch: 42, learning_rate: 9.616846e-03, weight_decay: 3.846739e-05, alpha1: 0.000000e+00, alpha2: 8.600000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.943086
+time: Time 00:00:08, acc@1 60.032 acc@5 82.348
+epoch: 43, learning_rate: 9.596143e-03, weight_decay: 3.838457e-05, alpha1: 0.000000e+00, alpha2: 8.566667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.937135
+time: Time 00:00:09, acc@1 60.446 acc@5 82.578
+epoch: 44, learning_rate: 9.574918e-03, weight_decay: 3.829967e-05, alpha1: 0.000000e+00, alpha2: 8.533333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.933187
+time: Time 00:00:09, acc@1 59.946 acc@5 82.478
+epoch: 45, learning_rate: 9.553174e-03, weight_decay: 3.821270e-05, alpha1: 0.000000e+00, alpha2: 8.500000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.928116
+time: Time 00:00:09, acc@1 60.236 acc@5 82.560
+epoch: 46, learning_rate: 9.530914e-03, weight_decay: 3.812365e-05, alpha1: 0.000000e+00, alpha2: 8.466667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.930256
+time: Time 00:00:09, acc@1 59.846 acc@5 82.516
+epoch: 47, learning_rate: 9.508140e-03, weight_decay: 3.803256e-05, alpha1: 0.000000e+00, alpha2: 8.433333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.922140
+time: Time 00:00:08, acc@1 59.982 acc@5 82.330
+epoch: 48, learning_rate: 9.484854e-03, weight_decay: 3.793942e-05, alpha1: 0.000000e+00, alpha2: 8.400000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.922993
+time: Time 00:00:09, acc@1 60.470 acc@5 82.762
+epoch: 49, learning_rate: 9.461060e-03, weight_decay: 3.784424e-05, alpha1: 0.000000e+00, alpha2: 8.366667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.914805
+time: Time 00:00:09, acc@1 60.544 acc@5 82.846
+epoch: 50, learning_rate: 9.436760e-03, weight_decay: 3.774704e-05, alpha1: 0.000000e+00, alpha2: 8.333333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.911171
+time: Time 00:00:08, acc@1 60.560 acc@5 82.750
+epoch: 51, learning_rate: 9.411957e-03, weight_decay: 3.764783e-05, alpha1: 0.000000e+00, alpha2: 8.300000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.908436
+time: Time 00:00:09, acc@1 61.230 acc@5 83.090
+epoch: 52, learning_rate: 9.386654e-03, weight_decay: 3.754662e-05, alpha1: 0.000000e+00, alpha2: 8.266667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.907153
+time: Time 00:00:08, acc@1 60.860 acc@5 82.888
+epoch: 53, learning_rate: 9.360853e-03, weight_decay: 3.744341e-05, alpha1: 0.000000e+00, alpha2: 8.233333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.901005
+time: Time 00:00:09, acc@1 60.834 acc@5 82.954
+epoch: 54, learning_rate: 9.334557e-03, weight_decay: 3.733823e-05, alpha1: 0.000000e+00, alpha2: 8.200000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.900146
+time: Time 00:00:09, acc@1 60.554 acc@5 82.792
+epoch: 55, learning_rate: 9.307770e-03, weight_decay: 3.723108e-05, alpha1: 0.000000e+00, alpha2: 8.166667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.898087
+time: Time 00:00:09, acc@1 60.444 acc@5 82.718
+epoch: 56, learning_rate: 9.280495e-03, weight_decay: 3.712198e-05, alpha1: 0.000000e+00, alpha2: 8.133333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.892557
+time: Time 00:00:09, acc@1 61.074 acc@5 83.356
+epoch: 57, learning_rate: 9.252734e-03, weight_decay: 3.701093e-05, alpha1: 0.000000e+00, alpha2: 8.100000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.889606
+time: Time 00:00:09, acc@1 61.078 acc@5 83.430
+epoch: 58, learning_rate: 9.224490e-03, weight_decay: 3.689796e-05, alpha1: 0.000000e+00, alpha2: 8.066667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.891397
+time: Time 00:00:09, acc@1 61.768 acc@5 83.656
+epoch: 59, learning_rate: 9.195768e-03, weight_decay: 3.678307e-05, alpha1: 0.000000e+00, alpha2: 8.033333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.882528
+time: Time 00:00:09, acc@1 60.710 acc@5 83.086
+epoch: 60, learning_rate: 9.166570e-03, weight_decay: 3.666628e-05, alpha1: 0.000000e+00, alpha2: 8.000000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.883898
+time: Time 00:00:09, acc@1 61.324 acc@5 83.328
+epoch: 61, learning_rate: 9.136899e-03, weight_decay: 3.654760e-05, alpha1: 0.000000e+00, alpha2: 7.966667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.875612
+time: Time 00:00:09, acc@1 60.978 acc@5 83.186
+epoch: 62, learning_rate: 9.106759e-03, weight_decay: 3.642704e-05, alpha1: 0.000000e+00, alpha2: 7.933333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.875139
+time: Time 00:00:08, acc@1 61.086 acc@5 83.372
+epoch: 63, learning_rate: 9.076153e-03, weight_decay: 3.630461e-05, alpha1: 0.000000e+00, alpha2: 7.900000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.873498
+time: Time 00:00:09, acc@1 60.156 acc@5 82.482
+epoch: 64, learning_rate: 9.045085e-03, weight_decay: 3.618034e-05, alpha1: 0.000000e+00, alpha2: 7.866667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.874529
+time: Time 00:00:09, acc@1 61.472 acc@5 83.324
+epoch: 65, learning_rate: 9.013558e-03, weight_decay: 3.605423e-05, alpha1: 0.000000e+00, alpha2: 7.833333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.866398
+time: Time 00:00:09, acc@1 61.616 acc@5 83.450
+epoch: 66, learning_rate: 8.981576e-03, weight_decay: 3.592630e-05, alpha1: 0.000000e+00, alpha2: 7.800000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.863494
+time: Time 00:00:09, acc@1 61.930 acc@5 83.654
+epoch: 67, learning_rate: 8.949143e-03, weight_decay: 3.579657e-05, alpha1: 0.000000e+00, alpha2: 7.766667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.863767
+time: Time 00:00:08, acc@1 61.930 acc@5 83.892
+epoch: 68, learning_rate: 8.916261e-03, weight_decay: 3.566505e-05, alpha1: 0.000000e+00, alpha2: 7.733333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.858134
+time: Time 00:00:09, acc@1 61.972 acc@5 83.864
+epoch: 69, learning_rate: 8.882936e-03, weight_decay: 3.553174e-05, alpha1: 0.000000e+00, alpha2: 7.700000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.858555
+time: Time 00:00:09, acc@1 61.832 acc@5 83.776
+epoch: 70, learning_rate: 8.849170e-03, weight_decay: 3.539668e-05, alpha1: 0.000000e+00, alpha2: 7.666667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.856210
+time: Time 00:00:09, acc@1 61.864 acc@5 83.726
+epoch: 71, learning_rate: 8.814967e-03, weight_decay: 3.525987e-05, alpha1: 0.000000e+00, alpha2: 7.633333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.849392
+time: Time 00:00:08, acc@1 61.956 acc@5 83.798
+epoch: 72, learning_rate: 8.780332e-03, weight_decay: 3.512133e-05, alpha1: 0.000000e+00, alpha2: 7.600000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.854089
+time: Time 00:00:08, acc@1 61.818 acc@5 83.778
+epoch: 73, learning_rate: 8.745269e-03, weight_decay: 3.498107e-05, alpha1: 0.000000e+00, alpha2: 7.566667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.848123
+time: Time 00:00:09, acc@1 61.840 acc@5 83.756
+epoch: 74, learning_rate: 8.709780e-03, weight_decay: 3.483912e-05, alpha1: 0.000000e+00, alpha2: 7.533333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.844455
+time: Time 00:00:09, acc@1 62.154 acc@5 84.018
+epoch: 75, learning_rate: 8.673871e-03, weight_decay: 3.469548e-05, alpha1: 0.000000e+00, alpha2: 7.500000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.842588
+time: Time 00:00:08, acc@1 62.302 acc@5 83.906
+epoch: 76, learning_rate: 8.637545e-03, weight_decay: 3.455018e-05, alpha1: 0.000000e+00, alpha2: 7.466667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.835846
+time: Time 00:00:08, acc@1 62.114 acc@5 84.016
+epoch: 77, learning_rate: 8.600806e-03, weight_decay: 3.440323e-05, alpha1: 0.000000e+00, alpha2: 7.433333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.835456
+time: Time 00:00:09, acc@1 62.654 acc@5 84.030
+epoch: 78, learning_rate: 8.563659e-03, weight_decay: 3.425464e-05, alpha1: 0.000000e+00, alpha2: 7.400000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.833104
+time: Time 00:00:08, acc@1 62.032 acc@5 83.886
+epoch: 79, learning_rate: 8.526108e-03, weight_decay: 3.410443e-05, alpha1: 0.000000e+00, alpha2: 7.366667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.830766
+time: Time 00:00:08, acc@1 62.058 acc@5 83.832
+epoch: 80, learning_rate: 8.488158e-03, weight_decay: 3.395263e-05, alpha1: 0.000000e+00, alpha2: 7.333333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.832195
+time: Time 00:00:08, acc@1 62.478 acc@5 84.186
+epoch: 81, learning_rate: 8.449811e-03, weight_decay: 3.379924e-05, alpha1: 0.000000e+00, alpha2: 7.300000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.828376
+time: Time 00:00:08, acc@1 62.480 acc@5 84.240
+epoch: 82, learning_rate: 8.411073e-03, weight_decay: 3.364429e-05, alpha1: 0.000000e+00, alpha2: 7.266667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.824505
+time: Time 00:00:08, acc@1 62.200 acc@5 84.232
+epoch: 83, learning_rate: 8.371949e-03, weight_decay: 3.348780e-05, alpha1: 0.000000e+00, alpha2: 7.233333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.824008
+time: Time 00:00:09, acc@1 62.024 acc@5 83.746
+epoch: 84, learning_rate: 8.332442e-03, weight_decay: 3.332977e-05, alpha1: 0.000000e+00, alpha2: 7.200000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.824122
+time: Time 00:00:09, acc@1 62.424 acc@5 83.932
+epoch: 85, learning_rate: 8.292557e-03, weight_decay: 3.317023e-05, alpha1: 0.000000e+00, alpha2: 7.166667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.817786
+time: Time 00:00:09, acc@1 62.574 acc@5 84.092
+epoch: 86, learning_rate: 8.252299e-03, weight_decay: 3.300919e-05, alpha1: 0.000000e+00, alpha2: 7.133333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.816135
+time: Time 00:00:09, acc@1 62.692 acc@5 84.202
+epoch: 87, learning_rate: 8.211671e-03, weight_decay: 3.284669e-05, alpha1: 0.000000e+00, alpha2: 7.100000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.813232
+time: Time 00:00:09, acc@1 62.564 acc@5 84.294
+epoch: 88, learning_rate: 8.170680e-03, weight_decay: 3.268272e-05, alpha1: 0.000000e+00, alpha2: 7.066667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.810106
+time: Time 00:00:08, acc@1 62.970 acc@5 84.386
+epoch: 89, learning_rate: 8.129329e-03, weight_decay: 3.251732e-05, alpha1: 0.000000e+00, alpha2: 7.033333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.807921
+time: Time 00:00:09, acc@1 63.128 acc@5 84.800
+epoch: 90, learning_rate: 8.087623e-03, weight_decay: 3.235049e-05, alpha1: 0.000000e+00, alpha2: 7.000000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.807514
+time: Time 00:00:09, acc@1 63.128 acc@5 84.528
+epoch: 91, learning_rate: 8.045567e-03, weight_decay: 3.218227e-05, alpha1: 0.000000e+00, alpha2: 6.966667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.805283
+time: Time 00:00:09, acc@1 62.880 acc@5 84.380
+epoch: 92, learning_rate: 8.003166e-03, weight_decay: 3.201266e-05, alpha1: 0.000000e+00, alpha2: 6.933333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.803772
+time: Time 00:00:08, acc@1 62.812 acc@5 84.194
+epoch: 93, learning_rate: 7.960423e-03, weight_decay: 3.184169e-05, alpha1: 0.000000e+00, alpha2: 6.900000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.802276
+time: Time 00:00:09, acc@1 62.728 acc@5 84.368
+epoch: 94, learning_rate: 7.917346e-03, weight_decay: 3.166938e-05, alpha1: 0.000000e+00, alpha2: 6.866667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.798721
+time: Time 00:00:09, acc@1 63.016 acc@5 84.566
+epoch: 95, learning_rate: 7.873937e-03, weight_decay: 3.149575e-05, alpha1: 0.000000e+00, alpha2: 6.833333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.795994
+time: Time 00:00:09, acc@1 62.964 acc@5 84.680
+epoch: 96, learning_rate: 7.830202e-03, weight_decay: 3.132081e-05, alpha1: 0.000000e+00, alpha2: 6.800000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.796016
+time: Time 00:00:09, acc@1 63.130 acc@5 84.754
+epoch: 97, learning_rate: 7.786147e-03, weight_decay: 3.114459e-05, alpha1: 0.000000e+00, alpha2: 6.766667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.794539
+time: Time 00:00:09, acc@1 63.018 acc@5 84.354
+epoch: 98, learning_rate: 7.741775e-03, weight_decay: 3.096710e-05, alpha1: 0.000000e+00, alpha2: 6.733333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.790421
+time: Time 00:00:08, acc@1 63.434 acc@5 84.530
+epoch: 99, learning_rate: 7.697093e-03, weight_decay: 3.078837e-05, alpha1: 0.000000e+00, alpha2: 6.700000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.786926
+time: Time 00:00:08, acc@1 63.144 acc@5 84.570
+epoch: 100, learning_rate: 7.652105e-03, weight_decay: 3.060842e-05, alpha1: 0.000000e+00, alpha2: 6.666667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.784801
+time: Time 00:00:08, acc@1 63.388 acc@5 85.110
+epoch: 101, learning_rate: 7.606815e-03, weight_decay: 3.042726e-05, alpha1: 0.000000e+00, alpha2: 6.633333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.784833
+time: Time 00:00:09, acc@1 63.494 acc@5 84.712
+epoch: 102, learning_rate: 7.561231e-03, weight_decay: 3.024492e-05, alpha1: 0.000000e+00, alpha2: 6.600000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.779862
+time: Time 00:00:08, acc@1 63.350 acc@5 84.780
+epoch: 103, learning_rate: 7.515355e-03, weight_decay: 3.006142e-05, alpha1: 0.000000e+00, alpha2: 6.566667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.777550
+time: Time 00:00:08, acc@1 63.578 acc@5 85.000
+epoch: 104, learning_rate: 7.469195e-03, weight_decay: 2.987678e-05, alpha1: 0.000000e+00, alpha2: 6.533333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.776947
+time: Time 00:00:09, acc@1 63.656 acc@5 84.944
+epoch: 105, learning_rate: 7.422754e-03, weight_decay: 2.969102e-05, alpha1: 0.000000e+00, alpha2: 6.500000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.778828
+time: Time 00:00:08, acc@1 63.666 acc@5 85.114
+epoch: 106, learning_rate: 7.376039e-03, weight_decay: 2.950416e-05, alpha1: 0.000000e+00, alpha2: 6.466667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.773243
+time: Time 00:00:08, acc@1 63.396 acc@5 84.972
+epoch: 107, learning_rate: 7.329054e-03, weight_decay: 2.931622e-05, alpha1: 0.000000e+00, alpha2: 6.433333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.767007
+time: Time 00:00:09, acc@1 63.590 acc@5 84.792
+epoch: 108, learning_rate: 7.281805e-03, weight_decay: 2.912722e-05, alpha1: 0.000000e+00, alpha2: 6.400000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.767399
+time: Time 00:00:08, acc@1 63.340 acc@5 84.804
+epoch: 109, learning_rate: 7.234298e-03, weight_decay: 2.893719e-05, alpha1: 0.000000e+00, alpha2: 6.366667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.763505
+time: Time 00:00:09, acc@1 63.686 acc@5 85.196
+epoch: 110, learning_rate: 7.186537e-03, weight_decay: 2.874615e-05, alpha1: 0.000000e+00, alpha2: 6.333333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.766478
+time: Time 00:00:08, acc@1 64.318 acc@5 85.368
+epoch: 111, learning_rate: 7.138528e-03, weight_decay: 2.855411e-05, alpha1: 0.000000e+00, alpha2: 6.300000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.764612
+time: Time 00:00:08, acc@1 63.840 acc@5 85.084
+epoch: 112, learning_rate: 7.090276e-03, weight_decay: 2.836110e-05, alpha1: 0.000000e+00, alpha2: 6.266667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.761384
+time: Time 00:00:09, acc@1 63.794 acc@5 84.924
+epoch: 113, learning_rate: 7.041787e-03, weight_decay: 2.816715e-05, alpha1: 0.000000e+00, alpha2: 6.233333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.758609
+time: Time 00:00:09, acc@1 64.208 acc@5 85.216
+epoch: 114, learning_rate: 6.993067e-03, weight_decay: 2.797227e-05, alpha1: 0.000000e+00, alpha2: 6.200000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.761920
+time: Time 00:00:08, acc@1 63.980 acc@5 85.252
+epoch: 115, learning_rate: 6.944121e-03, weight_decay: 2.777648e-05, alpha1: 0.000000e+00, alpha2: 6.166667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.755602
+time: Time 00:00:09, acc@1 63.444 acc@5 84.980
+epoch: 116, learning_rate: 6.894954e-03, weight_decay: 2.757982e-05, alpha1: 0.000000e+00, alpha2: 6.133333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.756596
+time: Time 00:00:09, acc@1 64.102 acc@5 85.350
+epoch: 117, learning_rate: 6.845573e-03, weight_decay: 2.738229e-05, alpha1: 0.000000e+00, alpha2: 6.100000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.751802
+time: Time 00:00:09, acc@1 63.956 acc@5 85.248
+epoch: 118, learning_rate: 6.795982e-03, weight_decay: 2.718393e-05, alpha1: 0.000000e+00, alpha2: 6.066667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.749538
+time: Time 00:00:09, acc@1 63.848 acc@5 85.028
+epoch: 119, learning_rate: 6.746187e-03, weight_decay: 2.698475e-05, alpha1: 0.000000e+00, alpha2: 6.033333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.749838
+time: Time 00:00:09, acc@1 64.138 acc@5 85.434
+epoch: 120, learning_rate: 6.696194e-03, weight_decay: 2.678478e-05, alpha1: 0.000000e+00, alpha2: 6.000000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.748497
+time: Time 00:00:09, acc@1 64.292 acc@5 85.130
+epoch: 121, learning_rate: 6.646009e-03, weight_decay: 2.658404e-05, alpha1: 0.000000e+00, alpha2: 5.966667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.744089
+time: Time 00:00:09, acc@1 64.158 acc@5 85.312
+epoch: 122, learning_rate: 6.595638e-03, weight_decay: 2.638255e-05, alpha1: 0.000000e+00, alpha2: 5.933333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.740289
+time: Time 00:00:08, acc@1 64.540 acc@5 85.466
+epoch: 123, learning_rate: 6.545085e-03, weight_decay: 2.618034e-05, alpha1: 0.000000e+00, alpha2: 5.900000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.741625
+time: Time 00:00:09, acc@1 64.016 acc@5 85.200
+epoch: 124, learning_rate: 6.494357e-03, weight_decay: 2.597743e-05, alpha1: 0.000000e+00, alpha2: 5.866667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.739597
+time: Time 00:00:08, acc@1 64.658 acc@5 85.858
+epoch: 125, learning_rate: 6.443460e-03, weight_decay: 2.577384e-05, alpha1: 0.000000e+00, alpha2: 5.833333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.735106
+time: Time 00:00:08, acc@1 64.478 acc@5 85.484
+epoch: 126, learning_rate: 6.392399e-03, weight_decay: 2.556959e-05, alpha1: 0.000000e+00, alpha2: 5.800000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.737109
+time: Time 00:00:08, acc@1 64.304 acc@5 85.496
+epoch: 127, learning_rate: 6.341180e-03, weight_decay: 2.536472e-05, alpha1: 0.000000e+00, alpha2: 5.766667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.731876
+time: Time 00:00:09, acc@1 64.068 acc@5 85.306
+epoch: 128, learning_rate: 6.289809e-03, weight_decay: 2.515923e-05, alpha1: 0.000000e+00, alpha2: 5.733333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.727507
+time: Time 00:00:09, acc@1 64.340 acc@5 85.450
+epoch: 129, learning_rate: 6.238291e-03, weight_decay: 2.495317e-05, alpha1: 0.000000e+00, alpha2: 5.700000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:16, loss 0.728176
+time: Time 00:00:09, acc@1 64.174 acc@5 85.504
+epoch: 130, learning_rate: 6.186633e-03, weight_decay: 2.474653e-05, alpha1: 0.000000e+00, alpha2: 5.666667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.727157
+time: Time 00:00:08, acc@1 64.560 acc@5 85.700
+epoch: 131, learning_rate: 6.134841e-03, weight_decay: 2.453936e-05, alpha1: 0.000000e+00, alpha2: 5.633333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.722677
+time: Time 00:00:08, acc@1 64.646 acc@5 85.850
+epoch: 132, learning_rate: 6.082920e-03, weight_decay: 2.433168e-05, alpha1: 0.000000e+00, alpha2: 5.600000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.721218
+time: Time 00:00:09, acc@1 64.170 acc@5 85.434
+epoch: 133, learning_rate: 6.030876e-03, weight_decay: 2.412350e-05, alpha1: 0.000000e+00, alpha2: 5.566667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.720405
+time: Time 00:00:09, acc@1 64.682 acc@5 85.774
+epoch: 134, learning_rate: 5.978715e-03, weight_decay: 2.391486e-05, alpha1: 0.000000e+00, alpha2: 5.533333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.718005
+time: Time 00:00:08, acc@1 64.812 acc@5 85.630
+epoch: 135, learning_rate: 5.926444e-03, weight_decay: 2.370577e-05, alpha1: 0.000000e+00, alpha2: 5.500000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.720000
+time: Time 00:00:09, acc@1 64.750 acc@5 85.780
+epoch: 136, learning_rate: 5.874067e-03, weight_decay: 2.349627e-05, alpha1: 0.000000e+00, alpha2: 5.466667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:16, loss 0.711109
+time: Time 00:00:08, acc@1 64.640 acc@5 85.720
+epoch: 137, learning_rate: 5.821591e-03, weight_decay: 2.328636e-05, alpha1: 0.000000e+00, alpha2: 5.433333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.711319
+time: Time 00:00:09, acc@1 64.846 acc@5 85.784
+epoch: 138, learning_rate: 5.769022e-03, weight_decay: 2.307609e-05, alpha1: 0.000000e+00, alpha2: 5.400000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.710383
+time: Time 00:00:08, acc@1 64.806 acc@5 85.830
+epoch: 139, learning_rate: 5.716365e-03, weight_decay: 2.286546e-05, alpha1: 0.000000e+00, alpha2: 5.366667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:16, loss 0.709641
+time: Time 00:00:08, acc@1 64.964 acc@5 85.890
+epoch: 140, learning_rate: 5.663628e-03, weight_decay: 2.265451e-05, alpha1: 0.000000e+00, alpha2: 5.333333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.706185
+time: Time 00:00:08, acc@1 65.480 acc@5 86.114
+epoch: 141, learning_rate: 5.610815e-03, weight_decay: 2.244326e-05, alpha1: 0.000000e+00, alpha2: 5.300000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.703603
+time: Time 00:00:09, acc@1 65.054 acc@5 86.002
+epoch: 142, learning_rate: 5.557933e-03, weight_decay: 2.223173e-05, alpha1: 0.000000e+00, alpha2: 5.266667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.705276
+time: Time 00:00:09, acc@1 65.158 acc@5 85.880
+epoch: 143, learning_rate: 5.504987e-03, weight_decay: 2.201995e-05, alpha1: 0.000000e+00, alpha2: 5.233333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.700331
+time: Time 00:00:08, acc@1 65.052 acc@5 86.020
+epoch: 144, learning_rate: 5.451984e-03, weight_decay: 2.180794e-05, alpha1: 0.000000e+00, alpha2: 5.200000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.700570
+time: Time 00:00:09, acc@1 65.086 acc@5 85.874
+epoch: 145, learning_rate: 5.398931e-03, weight_decay: 2.159572e-05, alpha1: 0.000000e+00, alpha2: 5.166667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.699505
+time: Time 00:00:09, acc@1 65.316 acc@5 86.052
+epoch: 146, learning_rate: 5.345831e-03, weight_decay: 2.138333e-05, alpha1: 0.000000e+00, alpha2: 5.133333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:16, loss 0.701189
+time: Time 00:00:09, acc@1 65.150 acc@5 86.028
+epoch: 147, learning_rate: 5.292693e-03, weight_decay: 2.117077e-05, alpha1: 0.000000e+00, alpha2: 5.100000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:16, loss 0.693929
+time: Time 00:00:09, acc@1 65.300 acc@5 86.012
+epoch: 148, learning_rate: 5.239521e-03, weight_decay: 2.095809e-05, alpha1: 0.000000e+00, alpha2: 5.066667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.694136
+time: Time 00:00:08, acc@1 65.586 acc@5 86.290
+epoch: 149, learning_rate: 5.186323e-03, weight_decay: 2.074529e-05, alpha1: 0.000000e+00, alpha2: 5.033333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.690843
+time: Time 00:00:09, acc@1 65.444 acc@5 86.082
+epoch: 150, learning_rate: 5.133103e-03, weight_decay: 2.053241e-05, alpha1: 0.000000e+00, alpha2: 5.000000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.692660
+time: Time 00:00:08, acc@1 65.124 acc@5 85.934
+epoch: 151, learning_rate: 5.079868e-03, weight_decay: 2.031947e-05, alpha1: 0.000000e+00, alpha2: 4.966667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.688767
+time: Time 00:00:09, acc@1 65.590 acc@5 86.322
+epoch: 152, learning_rate: 5.026624e-03, weight_decay: 2.010649e-05, alpha1: 0.000000e+00, alpha2: 4.933333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.686009
+time: Time 00:00:09, acc@1 65.394 acc@5 86.330
+epoch: 153, learning_rate: 4.973376e-03, weight_decay: 1.989351e-05, alpha1: 0.000000e+00, alpha2: 4.900000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.686073
+time: Time 00:00:09, acc@1 65.224 acc@5 85.988
+epoch: 154, learning_rate: 4.920132e-03, weight_decay: 1.968053e-05, alpha1: 0.000000e+00, alpha2: 4.866667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.683356
+time: Time 00:00:09, acc@1 65.326 acc@5 86.010
+epoch: 155, learning_rate: 4.866897e-03, weight_decay: 1.946759e-05, alpha1: 0.000000e+00, alpha2: 4.833333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.683259
+time: Time 00:00:09, acc@1 65.630 acc@5 86.216
+epoch: 156, learning_rate: 4.813677e-03, weight_decay: 1.925471e-05, alpha1: 0.000000e+00, alpha2: 4.800000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.677550
+time: Time 00:00:09, acc@1 65.880 acc@5 86.362
+epoch: 157, learning_rate: 4.760479e-03, weight_decay: 1.904191e-05, alpha1: 0.000000e+00, alpha2: 4.766667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.677955
+time: Time 00:00:09, acc@1 65.582 acc@5 86.212
+epoch: 158, learning_rate: 4.707307e-03, weight_decay: 1.882923e-05, alpha1: 0.000000e+00, alpha2: 4.733333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.676642
+time: Time 00:00:09, acc@1 65.950 acc@5 86.484
+epoch: 159, learning_rate: 4.654169e-03, weight_decay: 1.861667e-05, alpha1: 0.000000e+00, alpha2: 4.700000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.674744
+time: Time 00:00:09, acc@1 65.556 acc@5 86.156
+epoch: 160, learning_rate: 4.601069e-03, weight_decay: 1.840428e-05, alpha1: 0.000000e+00, alpha2: 4.666667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.672772
+time: Time 00:00:08, acc@1 65.498 acc@5 86.034
+epoch: 161, learning_rate: 4.548016e-03, weight_decay: 1.819206e-05, alpha1: 0.000000e+00, alpha2: 4.633333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:16, loss 0.672303
+time: Time 00:00:09, acc@1 65.656 acc@5 86.378
+epoch: 162, learning_rate: 4.495013e-03, weight_decay: 1.798005e-05, alpha1: 0.000000e+00, alpha2: 4.600000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.668114
+time: Time 00:00:09, acc@1 65.792 acc@5 86.184
+epoch: 163, learning_rate: 4.442067e-03, weight_decay: 1.776827e-05, alpha1: 0.000000e+00, alpha2: 4.566667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.668556
+time: Time 00:00:08, acc@1 65.934 acc@5 86.338
+epoch: 164, learning_rate: 4.389185e-03, weight_decay: 1.755674e-05, alpha1: 0.000000e+00, alpha2: 4.533333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.665340
+time: Time 00:00:09, acc@1 66.002 acc@5 86.362
+epoch: 165, learning_rate: 4.336372e-03, weight_decay: 1.734549e-05, alpha1: 0.000000e+00, alpha2: 4.500000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.663166
+time: Time 00:00:09, acc@1 66.070 acc@5 86.514
+epoch: 166, learning_rate: 4.283635e-03, weight_decay: 1.713454e-05, alpha1: 0.000000e+00, alpha2: 4.466667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.661674
+time: Time 00:00:09, acc@1 65.846 acc@5 86.150
+epoch: 167, learning_rate: 4.230978e-03, weight_decay: 1.692391e-05, alpha1: 0.000000e+00, alpha2: 4.433333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.662309
+time: Time 00:00:08, acc@1 65.788 acc@5 86.274
+epoch: 168, learning_rate: 4.178409e-03, weight_decay: 1.671364e-05, alpha1: 0.000000e+00, alpha2: 4.400000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.658246
+time: Time 00:00:09, acc@1 66.128 acc@5 86.394
+epoch: 169, learning_rate: 4.125933e-03, weight_decay: 1.650373e-05, alpha1: 0.000000e+00, alpha2: 4.366667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.656703
+time: Time 00:00:08, acc@1 65.876 acc@5 86.410
+epoch: 170, learning_rate: 4.073556e-03, weight_decay: 1.629423e-05, alpha1: 0.000000e+00, alpha2: 4.333333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.657232
+time: Time 00:00:09, acc@1 65.784 acc@5 86.478
+epoch: 171, learning_rate: 4.021285e-03, weight_decay: 1.608514e-05, alpha1: 0.000000e+00, alpha2: 4.300000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.656919
+time: Time 00:00:09, acc@1 66.116 acc@5 86.674
+epoch: 172, learning_rate: 3.969124e-03, weight_decay: 1.587650e-05, alpha1: 0.000000e+00, alpha2: 4.266667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.651557
+time: Time 00:00:08, acc@1 66.090 acc@5 86.518
+epoch: 173, learning_rate: 3.917080e-03, weight_decay: 1.566832e-05, alpha1: 0.000000e+00, alpha2: 4.233333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:16, loss 0.650995
+time: Time 00:00:09, acc@1 66.108 acc@5 86.586
+epoch: 174, learning_rate: 3.865159e-03, weight_decay: 1.546064e-05, alpha1: 0.000000e+00, alpha2: 4.200000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.650968
+time: Time 00:00:09, acc@1 66.264 acc@5 86.664
+epoch: 175, learning_rate: 3.813367e-03, weight_decay: 1.525347e-05, alpha1: 0.000000e+00, alpha2: 4.166667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.646349
+time: Time 00:00:08, acc@1 66.226 acc@5 86.750
+epoch: 176, learning_rate: 3.761709e-03, weight_decay: 1.504683e-05, alpha1: 0.000000e+00, alpha2: 4.133333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.647853
+time: Time 00:00:09, acc@1 66.300 acc@5 86.674
+epoch: 177, learning_rate: 3.710191e-03, weight_decay: 1.484077e-05, alpha1: 0.000000e+00, alpha2: 4.100000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.645502
+time: Time 00:00:08, acc@1 66.388 acc@5 86.750
+epoch: 178, learning_rate: 3.658820e-03, weight_decay: 1.463528e-05, alpha1: 0.000000e+00, alpha2: 4.066667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.641901
+time: Time 00:00:09, acc@1 66.182 acc@5 86.684
+epoch: 179, learning_rate: 3.607601e-03, weight_decay: 1.443041e-05, alpha1: 0.000000e+00, alpha2: 4.033333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.639123
+time: Time 00:00:09, acc@1 66.090 acc@5 86.738
+epoch: 180, learning_rate: 3.556540e-03, weight_decay: 1.422616e-05, alpha1: 0.000000e+00, alpha2: 4.000000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.636455
+time: Time 00:00:09, acc@1 66.158 acc@5 86.736
+epoch: 181, learning_rate: 3.505643e-03, weight_decay: 1.402257e-05, alpha1: 0.000000e+00, alpha2: 3.966667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.637968
+time: Time 00:00:09, acc@1 66.626 acc@5 86.832
+epoch: 182, learning_rate: 3.454915e-03, weight_decay: 1.381966e-05, alpha1: 0.000000e+00, alpha2: 3.933333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.634451
+time: Time 00:00:09, acc@1 66.510 acc@5 86.838
+epoch: 183, learning_rate: 3.404362e-03, weight_decay: 1.361745e-05, alpha1: 0.000000e+00, alpha2: 3.900000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.634852
+time: Time 00:00:09, acc@1 66.544 acc@5 86.910
+epoch: 184, learning_rate: 3.353991e-03, weight_decay: 1.341596e-05, alpha1: 0.000000e+00, alpha2: 3.866667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.634332
+time: Time 00:00:09, acc@1 66.606 acc@5 86.788
+epoch: 185, learning_rate: 3.303806e-03, weight_decay: 1.321522e-05, alpha1: 0.000000e+00, alpha2: 3.833333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.632621
+time: Time 00:00:09, acc@1 66.642 acc@5 86.970
+epoch: 186, learning_rate: 3.253813e-03, weight_decay: 1.301525e-05, alpha1: 0.000000e+00, alpha2: 3.800000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.630898
+time: Time 00:00:08, acc@1 66.722 acc@5 86.884
+epoch: 187, learning_rate: 3.204018e-03, weight_decay: 1.281607e-05, alpha1: 0.000000e+00, alpha2: 3.766667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.629544
+time: Time 00:00:09, acc@1 66.402 acc@5 86.850
+epoch: 188, learning_rate: 3.154427e-03, weight_decay: 1.261771e-05, alpha1: 0.000000e+00, alpha2: 3.733333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.626950
+time: Time 00:00:09, acc@1 66.596 acc@5 86.830
+epoch: 189, learning_rate: 3.105046e-03, weight_decay: 1.242018e-05, alpha1: 0.000000e+00, alpha2: 3.700000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.629013
+time: Time 00:00:09, acc@1 66.516 acc@5 86.790
+epoch: 190, learning_rate: 3.055879e-03, weight_decay: 1.222352e-05, alpha1: 0.000000e+00, alpha2: 3.666667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.626819
+time: Time 00:00:09, acc@1 66.846 acc@5 86.944
+epoch: 191, learning_rate: 3.006933e-03, weight_decay: 1.202773e-05, alpha1: 0.000000e+00, alpha2: 3.633333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.623815
+time: Time 00:00:08, acc@1 66.684 acc@5 87.004
+epoch: 192, learning_rate: 2.958213e-03, weight_decay: 1.183285e-05, alpha1: 0.000000e+00, alpha2: 3.600000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.624628
+time: Time 00:00:08, acc@1 66.670 acc@5 87.050
+epoch: 193, learning_rate: 2.909724e-03, weight_decay: 1.163890e-05, alpha1: 0.000000e+00, alpha2: 3.566667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.620522
+time: Time 00:00:09, acc@1 66.824 acc@5 87.142
+epoch: 194, learning_rate: 2.861472e-03, weight_decay: 1.144589e-05, alpha1: 0.000000e+00, alpha2: 3.533333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.617847
+time: Time 00:00:09, acc@1 66.676 acc@5 86.910
+epoch: 195, learning_rate: 2.813463e-03, weight_decay: 1.125385e-05, alpha1: 0.000000e+00, alpha2: 3.500000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.615999
+time: Time 00:00:08, acc@1 66.644 acc@5 87.032
+epoch: 196, learning_rate: 2.765702e-03, weight_decay: 1.106281e-05, alpha1: 0.000000e+00, alpha2: 3.466667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.616240
+time: Time 00:00:08, acc@1 66.696 acc@5 87.044
+epoch: 197, learning_rate: 2.718195e-03, weight_decay: 1.087278e-05, alpha1: 0.000000e+00, alpha2: 3.433333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.613225
+time: Time 00:00:09, acc@1 66.768 acc@5 87.152
+epoch: 198, learning_rate: 2.670946e-03, weight_decay: 1.068378e-05, alpha1: 0.000000e+00, alpha2: 3.400000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.611701
+time: Time 00:00:09, acc@1 66.950 acc@5 87.100
+epoch: 199, learning_rate: 2.623961e-03, weight_decay: 1.049584e-05, alpha1: 0.000000e+00, alpha2: 3.366667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.611614
+time: Time 00:00:09, acc@1 66.914 acc@5 87.114
+epoch: 200, learning_rate: 2.577246e-03, weight_decay: 1.030898e-05, alpha1: 0.000000e+00, alpha2: 3.333333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.611129
+time: Time 00:00:09, acc@1 66.796 acc@5 87.034
+epoch: 201, learning_rate: 2.530805e-03, weight_decay: 1.012322e-05, alpha1: 0.000000e+00, alpha2: 3.300000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.607227
+time: Time 00:00:08, acc@1 66.756 acc@5 87.084
+epoch: 202, learning_rate: 2.484645e-03, weight_decay: 9.938578e-06, alpha1: 0.000000e+00, alpha2: 3.266667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.607157
+time: Time 00:00:08, acc@1 66.954 acc@5 87.292
+epoch: 203, learning_rate: 2.438769e-03, weight_decay: 9.755077e-06, alpha1: 0.000000e+00, alpha2: 3.233333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.604156
+time: Time 00:00:09, acc@1 66.832 acc@5 87.228
+epoch: 204, learning_rate: 2.393185e-03, weight_decay: 9.572738e-06, alpha1: 0.000000e+00, alpha2: 3.200000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.600709
+time: Time 00:00:08, acc@1 66.854 acc@5 87.178
+epoch: 205, learning_rate: 2.347895e-03, weight_decay: 9.391582e-06, alpha1: 0.000000e+00, alpha2: 3.166667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:19, loss 0.604011
+time: Time 00:00:08, acc@1 66.944 acc@5 87.172
+epoch: 206, learning_rate: 2.302907e-03, weight_decay: 9.211628e-06, alpha1: 0.000000e+00, alpha2: 3.133333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.598247
+time: Time 00:00:08, acc@1 67.124 acc@5 87.124
+epoch: 207, learning_rate: 2.258225e-03, weight_decay: 9.032898e-06, alpha1: 0.000000e+00, alpha2: 3.100000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.597474
+time: Time 00:00:08, acc@1 66.884 acc@5 87.136
+epoch: 208, learning_rate: 2.213853e-03, weight_decay: 8.855412e-06, alpha1: 0.000000e+00, alpha2: 3.066667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.593987
+time: Time 00:00:08, acc@1 67.016 acc@5 87.236
+epoch: 209, learning_rate: 2.169798e-03, weight_decay: 8.679190e-06, alpha1: 0.000000e+00, alpha2: 3.033333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:16, loss 0.597704
+time: Time 00:00:08, acc@1 67.212 acc@5 87.494
+epoch: 210, learning_rate: 2.126063e-03, weight_decay: 8.504252e-06, alpha1: 0.000000e+00, alpha2: 3.000000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.595801
+time: Time 00:00:09, acc@1 67.272 acc@5 87.444
+epoch: 211, learning_rate: 2.082654e-03, weight_decay: 8.330617e-06, alpha1: 0.000000e+00, alpha2: 2.966667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.592963
+time: Time 00:00:09, acc@1 67.320 acc@5 87.292
+epoch: 212, learning_rate: 2.039577e-03, weight_decay: 8.158306e-06, alpha1: 0.000000e+00, alpha2: 2.933333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.590353
+time: Time 00:00:08, acc@1 67.058 acc@5 87.410
+epoch: 213, learning_rate: 1.996834e-03, weight_decay: 7.987338e-06, alpha1: 0.000000e+00, alpha2: 2.900000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.593248
+time: Time 00:00:09, acc@1 67.364 acc@5 87.420
+epoch: 214, learning_rate: 1.954433e-03, weight_decay: 7.817732e-06, alpha1: 0.000000e+00, alpha2: 2.866667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.589353
+time: Time 00:00:09, acc@1 67.254 acc@5 87.236
+epoch: 215, learning_rate: 1.912377e-03, weight_decay: 7.649508e-06, alpha1: 0.000000e+00, alpha2: 2.833333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.587091
+time: Time 00:00:08, acc@1 67.468 acc@5 87.454
+epoch: 216, learning_rate: 1.870671e-03, weight_decay: 7.482684e-06, alpha1: 0.000000e+00, alpha2: 2.800000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.588100
+time: Time 00:00:09, acc@1 67.304 acc@5 87.422
+epoch: 217, learning_rate: 1.829320e-03, weight_decay: 7.317280e-06, alpha1: 0.000000e+00, alpha2: 2.766667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.582849
+time: Time 00:00:09, acc@1 67.204 acc@5 87.568
+epoch: 218, learning_rate: 1.788329e-03, weight_decay: 7.153314e-06, alpha1: 0.000000e+00, alpha2: 2.733333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.581998
+time: Time 00:00:09, acc@1 67.490 acc@5 87.376
+epoch: 219, learning_rate: 1.747701e-03, weight_decay: 6.990806e-06, alpha1: 0.000000e+00, alpha2: 2.700000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.579158
+time: Time 00:00:09, acc@1 67.456 acc@5 87.492
+epoch: 220, learning_rate: 1.707443e-03, weight_decay: 6.829772e-06, alpha1: 0.000000e+00, alpha2: 2.666667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.584174
+time: Time 00:00:08, acc@1 67.520 acc@5 87.444
+epoch: 221, learning_rate: 1.667558e-03, weight_decay: 6.670233e-06, alpha1: 0.000000e+00, alpha2: 2.633333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.579281
+time: Time 00:00:09, acc@1 67.484 acc@5 87.506
+epoch: 222, learning_rate: 1.628051e-03, weight_decay: 6.512205e-06, alpha1: 0.000000e+00, alpha2: 2.600000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.577173
+time: Time 00:00:08, acc@1 67.560 acc@5 87.514
+epoch: 223, learning_rate: 1.588927e-03, weight_decay: 6.355706e-06, alpha1: 0.000000e+00, alpha2: 2.566667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.576698
+time: Time 00:00:08, acc@1 67.348 acc@5 87.450
+epoch: 224, learning_rate: 1.550189e-03, weight_decay: 6.200756e-06, alpha1: 0.000000e+00, alpha2: 2.533333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.577685
+time: Time 00:00:09, acc@1 67.590 acc@5 87.460
+epoch: 225, learning_rate: 1.511842e-03, weight_decay: 6.047370e-06, alpha1: 0.000000e+00, alpha2: 2.500000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.575963
+time: Time 00:00:09, acc@1 67.922 acc@5 87.582
+epoch: 226, learning_rate: 1.473892e-03, weight_decay: 5.895566e-06, alpha1: 0.000000e+00, alpha2: 2.466667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.572102
+time: Time 00:00:09, acc@1 67.454 acc@5 87.628
+epoch: 227, learning_rate: 1.436341e-03, weight_decay: 5.745362e-06, alpha1: 0.000000e+00, alpha2: 2.433333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.574097
+time: Time 00:00:09, acc@1 67.548 acc@5 87.590
+epoch: 228, learning_rate: 1.399194e-03, weight_decay: 5.596775e-06, alpha1: 0.000000e+00, alpha2: 2.400000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.570392
+time: Time 00:00:09, acc@1 67.638 acc@5 87.566
+epoch: 229, learning_rate: 1.362455e-03, weight_decay: 5.449821e-06, alpha1: 0.000000e+00, alpha2: 2.366667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.571333
+time: Time 00:00:09, acc@1 67.618 acc@5 87.616
+epoch: 230, learning_rate: 1.326129e-03, weight_decay: 5.304517e-06, alpha1: 0.000000e+00, alpha2: 2.333333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.567872
+time: Time 00:00:09, acc@1 67.752 acc@5 87.632
+epoch: 231, learning_rate: 1.290220e-03, weight_decay: 5.160880e-06, alpha1: 0.000000e+00, alpha2: 2.300000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.566565
+time: Time 00:00:08, acc@1 67.584 acc@5 87.596
+epoch: 232, learning_rate: 1.254731e-03, weight_decay: 5.018926e-06, alpha1: 0.000000e+00, alpha2: 2.266667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.566575
+time: Time 00:00:08, acc@1 67.888 acc@5 87.624
+epoch: 233, learning_rate: 1.219668e-03, weight_decay: 4.878670e-06, alpha1: 0.000000e+00, alpha2: 2.233333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.562150
+time: Time 00:00:09, acc@1 67.966 acc@5 87.756
+epoch: 234, learning_rate: 1.185033e-03, weight_decay: 4.740130e-06, alpha1: 0.000000e+00, alpha2: 2.200000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.567210
+time: Time 00:00:08, acc@1 67.886 acc@5 87.736
+epoch: 235, learning_rate: 1.150830e-03, weight_decay: 4.603320e-06, alpha1: 0.000000e+00, alpha2: 2.166667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.565557
+time: Time 00:00:09, acc@1 67.786 acc@5 87.688
+epoch: 236, learning_rate: 1.117064e-03, weight_decay: 4.468257e-06, alpha1: 0.000000e+00, alpha2: 2.133333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.561242
+time: Time 00:00:09, acc@1 67.944 acc@5 87.778
+epoch: 237, learning_rate: 1.083739e-03, weight_decay: 4.334955e-06, alpha1: 0.000000e+00, alpha2: 2.100000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.559354
+time: Time 00:00:09, acc@1 67.938 acc@5 87.740
+epoch: 238, learning_rate: 1.050857e-03, weight_decay: 4.203429e-06, alpha1: 0.000000e+00, alpha2: 2.066667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.558910
+time: Time 00:00:09, acc@1 67.954 acc@5 87.778
+epoch: 239, learning_rate: 1.018424e-03, weight_decay: 4.073695e-06, alpha1: 0.000000e+00, alpha2: 2.033333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.558352
+time: Time 00:00:08, acc@1 67.838 acc@5 87.680
+epoch: 240, learning_rate: 9.864418e-04, weight_decay: 3.945767e-06, alpha1: 0.000000e+00, alpha2: 2.000000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.558566
+time: Time 00:00:09, acc@1 67.890 acc@5 87.774
+epoch: 241, learning_rate: 9.549150e-04, weight_decay: 3.819660e-06, alpha1: 0.000000e+00, alpha2: 1.966667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.558195
+time: Time 00:00:08, acc@1 67.930 acc@5 87.676
+epoch: 242, learning_rate: 9.238470e-04, weight_decay: 3.695388e-06, alpha1: 0.000000e+00, alpha2: 1.933333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.554262
+time: Time 00:00:09, acc@1 67.812 acc@5 87.722
+epoch: 243, learning_rate: 8.932412e-04, weight_decay: 3.572965e-06, alpha1: 0.000000e+00, alpha2: 1.900000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.552606
+time: Time 00:00:09, acc@1 68.012 acc@5 87.920
+epoch: 244, learning_rate: 8.631012e-04, weight_decay: 3.452405e-06, alpha1: 0.000000e+00, alpha2: 1.866667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.551752
+time: Time 00:00:08, acc@1 67.980 acc@5 87.944
+epoch: 245, learning_rate: 8.334304e-04, weight_decay: 3.333722e-06, alpha1: 0.000000e+00, alpha2: 1.833333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.551044
+time: Time 00:00:08, acc@1 68.098 acc@5 87.898
+epoch: 246, learning_rate: 8.042321e-04, weight_decay: 3.216928e-06, alpha1: 0.000000e+00, alpha2: 1.800000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.547486
+time: Time 00:00:08, acc@1 68.092 acc@5 87.796
+epoch: 247, learning_rate: 7.755096e-04, weight_decay: 3.102039e-06, alpha1: 0.000000e+00, alpha2: 1.766667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.548987
+time: Time 00:00:09, acc@1 67.988 acc@5 87.848
+epoch: 248, learning_rate: 7.472663e-04, weight_decay: 2.989065e-06, alpha1: 0.000000e+00, alpha2: 1.733333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.548994
+time: Time 00:00:09, acc@1 68.082 acc@5 87.966
+epoch: 249, learning_rate: 7.195052e-04, weight_decay: 2.878021e-06, alpha1: 0.000000e+00, alpha2: 1.700000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.545302
+time: Time 00:00:09, acc@1 68.190 acc@5 87.922
+epoch: 250, learning_rate: 6.922296e-04, weight_decay: 2.768918e-06, alpha1: 0.000000e+00, alpha2: 1.666667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.546812
+time: Time 00:00:08, acc@1 68.108 acc@5 87.830
+epoch: 251, learning_rate: 6.654425e-04, weight_decay: 2.661770e-06, alpha1: 0.000000e+00, alpha2: 1.633333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.545465
+time: Time 00:00:09, acc@1 68.212 acc@5 88.072
+epoch: 252, learning_rate: 6.391470e-04, weight_decay: 2.556588e-06, alpha1: 0.000000e+00, alpha2: 1.600000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.542779
+time: Time 00:00:09, acc@1 68.276 acc@5 87.910
+epoch: 253, learning_rate: 6.133461e-04, weight_decay: 2.453384e-06, alpha1: 0.000000e+00, alpha2: 1.566667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.542804
+time: Time 00:00:08, acc@1 68.200 acc@5 87.928
+epoch: 254, learning_rate: 5.880427e-04, weight_decay: 2.352171e-06, alpha1: 0.000000e+00, alpha2: 1.533333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.540068
+time: Time 00:00:09, acc@1 68.186 acc@5 87.944
+epoch: 255, learning_rate: 5.632396e-04, weight_decay: 2.252958e-06, alpha1: 0.000000e+00, alpha2: 1.500000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.540123
+time: Time 00:00:08, acc@1 68.246 acc@5 87.992
+epoch: 256, learning_rate: 5.389397e-04, weight_decay: 2.155759e-06, alpha1: 0.000000e+00, alpha2: 1.466667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.537255
+time: Time 00:00:08, acc@1 68.250 acc@5 88.088
+epoch: 257, learning_rate: 5.151458e-04, weight_decay: 2.060583e-06, alpha1: 0.000000e+00, alpha2: 1.433333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.537438
+time: Time 00:00:09, acc@1 68.490 acc@5 88.212
+epoch: 258, learning_rate: 4.918604e-04, weight_decay: 1.967442e-06, alpha1: 0.000000e+00, alpha2: 1.400000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.537849
+time: Time 00:00:09, acc@1 68.206 acc@5 88.108
+epoch: 259, learning_rate: 4.690864e-04, weight_decay: 1.876345e-06, alpha1: 0.000000e+00, alpha2: 1.366667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.536914
+time: Time 00:00:09, acc@1 68.476 acc@5 88.076
+epoch: 260, learning_rate: 4.468261e-04, weight_decay: 1.787305e-06, alpha1: 0.000000e+00, alpha2: 1.333333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.536356
+time: Time 00:00:09, acc@1 68.262 acc@5 88.018
+epoch: 261, learning_rate: 4.250823e-04, weight_decay: 1.700329e-06, alpha1: 0.000000e+00, alpha2: 1.300000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.534990
+time: Time 00:00:09, acc@1 68.342 acc@5 88.122
+epoch: 262, learning_rate: 4.038573e-04, weight_decay: 1.615429e-06, alpha1: 0.000000e+00, alpha2: 1.266667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.532636
+time: Time 00:00:08, acc@1 68.306 acc@5 88.068
+epoch: 263, learning_rate: 3.831535e-04, weight_decay: 1.532614e-06, alpha1: 0.000000e+00, alpha2: 1.233333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.532546
+time: Time 00:00:09, acc@1 68.400 acc@5 88.130
+epoch: 264, learning_rate: 3.629734e-04, weight_decay: 1.451894e-06, alpha1: 0.000000e+00, alpha2: 1.200000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.532345
+time: Time 00:00:09, acc@1 68.396 acc@5 88.264
+epoch: 265, learning_rate: 3.433191e-04, weight_decay: 1.373276e-06, alpha1: 0.000000e+00, alpha2: 1.166667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.529947
+time: Time 00:00:08, acc@1 68.428 acc@5 88.196
+epoch: 266, learning_rate: 3.241930e-04, weight_decay: 1.296772e-06, alpha1: 0.000000e+00, alpha2: 1.133333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.530808
+time: Time 00:00:09, acc@1 68.614 acc@5 88.196
+epoch: 267, learning_rate: 3.055971e-04, weight_decay: 1.222388e-06, alpha1: 0.000000e+00, alpha2: 1.100000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.529631
+time: Time 00:00:09, acc@1 68.620 acc@5 88.144
+epoch: 268, learning_rate: 2.875336e-04, weight_decay: 1.150134e-06, alpha1: 0.000000e+00, alpha2: 1.066667e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.526445
+time: Time 00:00:09, acc@1 68.658 acc@5 88.220
+epoch: 269, learning_rate: 2.700046e-04, weight_decay: 1.080018e-06, alpha1: 0.000000e+00, alpha2: 1.033333e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.529010
+time: Time 00:00:09, acc@1 68.630 acc@5 88.196
+epoch: 270, learning_rate: 2.530120e-04, weight_decay: 1.012048e-06, alpha1: 0.000000e+00, alpha2: 1.000000e-01, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.523746
+time: Time 00:00:09, acc@1 68.492 acc@5 88.124
+epoch: 271, learning_rate: 2.365577e-04, weight_decay: 9.462308e-07, alpha1: 0.000000e+00, alpha2: 9.666667e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.524347
+time: Time 00:00:09, acc@1 68.498 acc@5 88.232
+epoch: 272, learning_rate: 2.206437e-04, weight_decay: 8.825747e-07, alpha1: 0.000000e+00, alpha2: 9.333333e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.522129
+time: Time 00:00:09, acc@1 68.728 acc@5 88.132
+epoch: 273, learning_rate: 2.052717e-04, weight_decay: 8.210867e-07, alpha1: 0.000000e+00, alpha2: 9.000000e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.525302
+time: Time 00:00:09, acc@1 68.768 acc@5 88.220
+epoch: 274, learning_rate: 1.904434e-04, weight_decay: 7.617737e-07, alpha1: 0.000000e+00, alpha2: 8.666667e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.522684
+time: Time 00:00:09, acc@1 68.746 acc@5 88.158
+epoch: 275, learning_rate: 1.761607e-04, weight_decay: 7.046426e-07, alpha1: 0.000000e+00, alpha2: 8.333333e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.521859
+time: Time 00:00:09, acc@1 68.692 acc@5 88.196
+epoch: 276, learning_rate: 1.624249e-04, weight_decay: 6.496998e-07, alpha1: 0.000000e+00, alpha2: 8.000000e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.519837
+time: Time 00:00:09, acc@1 68.724 acc@5 88.202
+epoch: 277, learning_rate: 1.492379e-04, weight_decay: 5.969515e-07, alpha1: 0.000000e+00, alpha2: 7.666667e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.521195
+time: Time 00:00:08, acc@1 68.594 acc@5 88.152
+epoch: 278, learning_rate: 1.366009e-04, weight_decay: 5.464037e-07, alpha1: 0.000000e+00, alpha2: 7.333333e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.522213
+time: Time 00:00:08, acc@1 68.680 acc@5 88.352
+epoch: 279, learning_rate: 1.245155e-04, weight_decay: 4.980621e-07, alpha1: 0.000000e+00, alpha2: 7.000000e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.519114
+time: Time 00:00:09, acc@1 68.700 acc@5 88.252
+epoch: 280, learning_rate: 1.129831e-04, weight_decay: 4.519322e-07, alpha1: 0.000000e+00, alpha2: 6.666667e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.518491
+time: Time 00:00:09, acc@1 68.614 acc@5 88.220
+epoch: 281, learning_rate: 1.020048e-04, weight_decay: 4.080193e-07, alpha1: 0.000000e+00, alpha2: 6.333333e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.518751
+time: Time 00:00:09, acc@1 68.712 acc@5 88.228
+epoch: 282, learning_rate: 9.158207e-05, weight_decay: 3.663283e-07, alpha1: 0.000000e+00, alpha2: 6.000000e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.515555
+time: Time 00:00:08, acc@1 68.696 acc@5 88.228
+epoch: 283, learning_rate: 8.171599e-05, weight_decay: 3.268640e-07, alpha1: 0.000000e+00, alpha2: 5.666667e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.515859
+time: Time 00:00:08, acc@1 68.888 acc@5 88.250
+epoch: 284, learning_rate: 7.240769e-05, weight_decay: 2.896308e-07, alpha1: 0.000000e+00, alpha2: 5.333333e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.514825
+time: Time 00:00:08, acc@1 68.730 acc@5 88.376
+epoch: 285, learning_rate: 6.365823e-05, weight_decay: 2.546329e-07, alpha1: 0.000000e+00, alpha2: 5.000000e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:19, loss 0.515168
+time: Time 00:00:09, acc@1 68.652 acc@5 88.388
+epoch: 286, learning_rate: 5.546859e-05, weight_decay: 2.218744e-07, alpha1: 0.000000e+00, alpha2: 4.666667e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.514446
+time: Time 00:00:09, acc@1 68.872 acc@5 88.328
+epoch: 287, learning_rate: 4.783972e-05, weight_decay: 1.913589e-07, alpha1: 0.000000e+00, alpha2: 4.333333e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.511921
+time: Time 00:00:09, acc@1 68.894 acc@5 88.334
+epoch: 288, learning_rate: 4.077248e-05, weight_decay: 1.630899e-07, alpha1: 0.000000e+00, alpha2: 4.000000e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.511700
+time: Time 00:00:09, acc@1 68.784 acc@5 88.362
+epoch: 289, learning_rate: 3.426766e-05, weight_decay: 1.370706e-07, alpha1: 0.000000e+00, alpha2: 3.666667e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.511814
+time: Time 00:00:09, acc@1 68.856 acc@5 88.322
+epoch: 290, learning_rate: 2.832600e-05, weight_decay: 1.133040e-07, alpha1: 0.000000e+00, alpha2: 3.333333e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.509471
+time: Time 00:00:09, acc@1 68.910 acc@5 88.446
+epoch: 291, learning_rate: 2.294818e-05, weight_decay: 9.179272e-08, alpha1: 0.000000e+00, alpha2: 3.000000e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.511822
+time: Time 00:00:08, acc@1 68.896 acc@5 88.382
+epoch: 292, learning_rate: 1.813481e-05, weight_decay: 7.253924e-08, alpha1: 0.000000e+00, alpha2: 2.666667e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.508607
+time: Time 00:00:09, acc@1 68.868 acc@5 88.338
+epoch: 293, learning_rate: 1.388643e-05, weight_decay: 5.554573e-08, alpha1: 0.000000e+00, alpha2: 2.333333e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.511022
+time: Time 00:00:09, acc@1 68.852 acc@5 88.414
+epoch: 294, learning_rate: 1.020353e-05, weight_decay: 4.081412e-08, alpha1: 0.000000e+00, alpha2: 2.000000e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:18, loss 0.508187
+time: Time 00:00:08, acc@1 68.688 acc@5 88.314
+epoch: 295, learning_rate: 7.086522e-06, weight_decay: 2.834609e-08, alpha1: 0.000000e+00, alpha2: 1.666667e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.510215
+time: Time 00:00:08, acc@1 69.040 acc@5 88.468
+epoch: 296, learning_rate: 4.535760e-06, weight_decay: 1.814304e-08, alpha1: 0.000000e+00, alpha2: 1.333333e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.505286
+time: Time 00:00:09, acc@1 68.784 acc@5 88.406
+epoch: 297, learning_rate: 2.551534e-06, weight_decay: 1.020613e-08, alpha1: 0.000000e+00, alpha2: 1.000000e-02, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.505764
+time: Time 00:00:09, acc@1 69.034 acc@5 88.408
+epoch: 298, learning_rate: 1.134069e-06, weight_decay: 4.536274e-09, alpha1: 0.000000e+00, alpha2: 6.666667e-03, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.508165
+time: Time 00:00:08, acc@1 68.946 acc@5 88.298
+epoch: 299, learning_rate: 2.835252e-07, weight_decay: 1.134101e-09, alpha1: 0.000000e+00, alpha2: 3.333333e-03, beta1: 1.000000e+00, beta2: 1.000000e+00
+time: Time 00:05:17, loss 0.506191
+time: Time 00:00:09, acc@1 68.988 acc@5 88.332
+best val acc1 = 69.04000091552734
