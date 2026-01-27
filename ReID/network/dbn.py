@@ -81,6 +81,9 @@ class DBN(nn.Module):
         model.layer4[0].binary_conv_v2.stride = (stride, stride)
         model.layer4[0].downsample[0].stride = (stride, stride)
 
+        model_branch.layer4[0].binary_conv_v2.stride = (stride, stride)
+        model_branch.layer4[0].downsample[0].stride = (stride, stride)
+
         self.branch_1 = model.layer4
         self.branch_2 = model_branch.layer4
 
